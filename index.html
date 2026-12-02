@@ -2,217 +2,119 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>s4nch0 — CTF Writeups</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>s4nch0 — cybersecurity researcher</title>
+  <meta name="description" content="s4nch0 — 17-year-old cybersecurity researcher and 3rd-year college student in Information Security. CTF write-ups, offensive security and defensive notes." />
+  <meta property="og:title" content="s4nch0 — cybersecurity researcher" />
+  <meta property="og:description" content="CTF write-ups, offensive security and defensive notes." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg:      #111214;
-      --surface: #18191d;
-      --border:  #24262c;
-      --text:    #c9cdd6;
-      --dim:     #5a5f6e;
-      --hi:      #e8eaf0;
-      --accent:  #5b8dd9;
-      --green:   #4a9e6b;
-      --yellow:  #b89a4a;
-      --red:     #b85a5a;
-      --mono:    'IBM Plex Mono', monospace;
-      --sans:    'IBM Plex Sans', sans-serif;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--mono);
-      font-size: 13px;
-      line-height: 1.7;
-      min-height: 100vh;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    header {
-      border-bottom: 1px solid var(--border);
-      padding: 0 2rem;
-      height: 48px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .logo { font-family: var(--mono); font-weight: 500; font-size: 14px; color: var(--hi); }
-    .logo .at { color: var(--accent); }
-
-    nav { display: flex; gap: 1.8rem; }
-    nav a { font-size: 12px; color: var(--dim); transition: color 0.15s; }
-    nav a:hover { color: var(--hi); }
-
-    main {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 4rem 2rem 6rem;
-      animation: fadeUp 0.35s ease both;
-    }
-
-    .hero { margin-bottom: 3.5rem; }
-
-    .hero-label { font-size: 11px; letter-spacing: 0.15em; color: var(--dim); text-transform: uppercase; margin-bottom: 0.8rem; }
-    .hero-label::before { content: '> '; color: var(--accent); }
-
-    h1 { font-family: var(--sans); font-size: 2rem; font-weight: 600; color: var(--hi); letter-spacing: -0.02em; margin-bottom: 0.6rem; }
-
-    .hero-desc { color: var(--dim); font-size: 13px; max-width: 400px; }
-
-    .stats { display: flex; gap: 2.5rem; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border); }
-    .stat-val { font-family: var(--sans); font-size: 1.4rem; font-weight: 600; color: var(--hi); }
-    .stat-key { font-size: 11px; letter-spacing: 0.1em; color: var(--dim); text-transform: uppercase; }
-
-    .section { margin-bottom: 2.5rem; }
-
-    .section-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
-    .section-title { font-size: 11px; letter-spacing: 0.15em; color: var(--dim); text-transform: uppercase; white-space: nowrap; }
-    .section-line { flex: 1; height: 1px; background: var(--border); }
-
-    .card {
-      display: block;
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 1.1rem 1.3rem;
-      margin-bottom: 6px;
-      transition: border-color 0.15s, background 0.15s;
-      background: var(--surface);
-    }
-
-    .card:hover { border-color: #353840; background: #1c1e23; }
-
-    .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 0.4rem; }
-    .card-name { font-family: var(--sans); font-size: 14px; font-weight: 500; color: var(--hi); }
-    .card-arrow { color: var(--dim); font-size: 12px; transition: color 0.15s; flex-shrink: 0; margin-top: 2px; }
-    .card:hover .card-arrow { color: var(--accent); }
-    .card-desc { color: var(--dim); font-size: 12px; margin-bottom: 0.8rem; line-height: 1.6; }
-    .card-footer { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
-
-    .tag { font-size: 10px; letter-spacing: 0.08em; padding: 1px 6px; border-radius: 2px; border: 1px solid; text-transform: uppercase; }
-    .tag-web    { border-color: #2a3d5e; color: var(--accent); }
-    .tag-pwn    { border-color: #4a2020; color: var(--red);    }
-    .tag-crypto { border-color: #1e3d2a; color: var(--green);  }
-    .tag-rev    { border-color: #3d3010; color: var(--yellow); }
-    .tag-for    { border-color: #2a3040; color: #6aabcc;       }
-    .tag-misc   { border-color: #2e2e3a; color: #8888cc;       }
-    .tag-easy   { border-color: var(--border); color: var(--dim); }
-    .tag-medium { border-color: var(--border); color: var(--yellow); }
-    .tag-hard   { border-color: var(--border); color: var(--red); }
-
-    .card-pts { margin-left: auto; font-size: 11px; color: var(--dim); }
-
-    footer { border-top: 1px solid var(--border); padding: 1.5rem 2rem; text-align: center; font-size: 12px; color: var(--dim); }
-    footer a { color: var(--dim); }
-    footer a:hover { color: var(--text); }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    @media (max-width: 520px) {
-      header, main { padding-left: 1.2rem; padding-right: 1.2rem; }
-      h1 { font-size: 1.5rem; }
-    }
-  </style>
+  <link rel="stylesheet" href="assets/site.css" />
 </head>
 <body>
 
 <header>
-  <span class="logo"><span class="at">~</span>/s4nch0</span>
+  <a href="./" class="logo"><span class="at">~</span>/s4nch0</a>
   <nav>
-    <a href="https://github.com/Zentaiva/CTF-Writeups" target="_blank">github</a>
+    <a href="#posts">posts</a>
+    <a href="#categories">categories</a>
+    <a href="https://github.com/Zentaiva/CTF-Writeups" target="_blank" rel="noopener">github</a>
   </nav>
 </header>
 
 <main>
 
   <div class="hero">
-    <p class="hero-label">CTF Writeups</p>
+    <p class="hero-label">security research &amp; notes</p>
     <h1>s4nch0</h1>
-    <p class="hero-desc">Write-ups for CTF challenges I've solved. Mostly web, some crypto and forensics.</p>
+    <p class="hero-desc">
+      <strong>17-year-old cybersecurity researcher</strong> and 3rd-year college student in Information Security.
+      I write about CTF challenges, offensive security, defensive engineering and everything I learn along the way.
+    </p>
     <div class="stats">
       <div>
-        <div class="stat-val">2</div>
-        <div class="stat-key">writeups</div>
+        <div class="stat-val" data-stat="posts">0</div>
+        <div class="stat-key">posts</div>
       </div>
       <div>
-        <div class="stat-val">1</div>
+        <div class="stat-val" data-stat="categories">0</div>
+        <div class="stat-key">categories</div>
+      </div>
+      <div>
+        <div class="stat-val" data-stat="ctfs">0</div>
         <div class="stat-key">CTFs</div>
       </div>
     </div>
   </div>
 
-  <!--
-    ══════════════════════════════════════════
-    HOW TO ADD A NEW WRITEUP:
-      Copy any .card block, update:
-        href       — folder name in the repo
-        card-name  — challenge title
-        card-desc  — one line summary
-        tags       — tag-web / tag-pwn / tag-crypto
-                     tag-rev / tag-for / tag-misc
-                     tag-easy / tag-medium / tag-hard
-        card-pts   — points
-
-    HOW TO ADD A NEW CTF:
-      Copy the entire .section block,
-      change section-title and id.
-    ══════════════════════════════════════════
-  -->
-
-  <div class="section" id="umass-2026">
+  <!-- ── blog feed ── -->
+  <div class="section" id="posts">
     <div class="section-header">
-      <span class="section-title">UMass CTF 2026</span>
+      <span class="section-title">latest posts</span>
       <div class="section-line"></div>
+      <a class="section-link" href="#categories">categories ↓</a>
     </div>
 
-    <a href="Web-Brick-By-Brick" class="card">
-      <div class="card-top">
-        <span class="card-name">Brick by Brick</span>
-        <span class="card-arrow">→</span>
-      </div>
-      <p class="card-desc">robots.txt recon → LFI via unvalidated ?file= parameter → default credentials on admin panel.</p>
-      <div class="card-footer">
-        <span class="tag tag-web">web</span>
-        <span class="tag tag-easy">easy</span>
-        <span class="card-pts">100 pts</span>
-      </div>
-    </a>
+    <div class="filters" data-filters>
+      <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">
+        all <span class="filter-count" data-filter-count="all">0</span>
+      </button>
+      <button type="button" class="filter" data-filter="others" aria-pressed="false">
+        others <span class="filter-count" data-filter-count="others">0</span>
+      </button>
+      <button type="button" class="filter" data-filter="ctf-writeup" aria-pressed="false">
+        ctf-writeup <span class="filter-count" data-filter-count="ctf-writeup">0</span>
+      </button>
+      <button type="button" class="filter" data-filter="offensive" aria-pressed="false">
+        offensive <span class="filter-count" data-filter-count="offensive">0</span>
+      </button>
+      <button type="button" class="filter" data-filter="defensive" aria-pressed="false">
+        defensive <span class="filter-count" data-filter-count="defensive">0</span>
+      </button>
+    </div>
 
-    <a href="Web-Browser-Boss-Fight" class="card">
-      <div class="card-top">
-        <span class="card-name">BrOWSER BOSS FIGHT</span>
-        <span class="card-arrow">→</span>
-      </div>
-      <p class="card-desc">Client-side JS bypass → password leaked in Server response header → cookie manipulation (hasAxe=false→true).</p>
-      <div class="card-footer">
-        <span class="tag tag-web">web</span>
-        <span class="tag tag-easy">easy</span>
-        <span class="card-pts">100 pts</span>
-      </div>
-    </a>
-
-    <!-- paste new cards above this line -->
-
+    <div class="feed" data-feed></div>
   </div>
 
-  <!-- paste new CTF sections above this line -->
+  <!-- ── categories ── -->
+  <div class="section" id="categories">
+    <div class="section-header">
+      <span class="section-title">categories</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="category-grid" data-categories></div>
+  </div>
+
+  <!-- ── about ── -->
+  <div class="section" id="about">
+    <div class="section-header">
+      <span class="section-title">about</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="about">
+      <p>
+        I'm <strong>s4nch0</strong>, a 17-year-old cybersecurity researcher and 3rd-year college student
+        in Information Security. This blog is where I document CTF write-ups, offensive research and
+        defensive notes as I learn.
+      </p>
+      <p class="muted">
+        Everything here is written for learning. The source lives on
+        <a href="https://github.com/Zentaiva/CTF-Writeups" target="_blank" rel="noopener">GitHub</a>.
+      </p>
+    </div>
+  </div>
 
 </main>
 
 <footer>
-  <a href="https://github.com/Zentaiva/CTF-Writeups" target="_blank">github.com/Zentaiva/CTF-Writeups</a>
+  <a href="https://github.com/Zentaiva/CTF-Writeups" target="_blank" rel="noopener">github.com/Zentaiva/CTF-Writeups</a>
 </footer>
+
+<script src="assets/posts.js"></script>
+<script src="assets/site.js"></script>
 
 </body>
 </html>
